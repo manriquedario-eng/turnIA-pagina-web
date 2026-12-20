@@ -14,6 +14,15 @@
   var KEY = "turnia_cookie_consent"; // "granted" | "denied"
   var loaded = false;
 
+  /* Google Ads (cuenta de TurnIA). Conversiones: alta de la prueba y clic en WhatsApp.
+   * Los IDs son públicos; la etiqueta solo se carga si el visitante acepta. */
+  var GADS_ID = "AW-18646703843";
+  var GADS_CONV = {
+    CompleteRegistration: "AW-18646703843/6djICKbE69AdEOO9uLtF",
+    Contact: "AW-18646703843/PBSjCKnE69AdEOO9uLtF"
+  };
+  var gadsLoaded = false;
+
   function readConsent() {
     try { return localStorage.getItem(KEY); } catch (e) { return null; }
   }
@@ -38,11 +47,27 @@
     window.fbq("track", "PageView");
   }
 
+  function loadGoogle() {
+    if (gadsLoaded || !GADS_ID) return;
+    gadsLoaded = true;
+    window.dataLayer = window.dataLayer || [];
+    window.gtag = function () { window.dataLayer.push(arguments); };
+    window.gtag("js", new Date());
+    window.gtag("config", GADS_ID);
+    var g = document.createElement("script");
+    g.async = true;
+    g.src = "https://www.googletagmanager.com/gtag/js?id=" + GADS_ID;
+    document.head.appendChild(g);
+  }
+
   /** ¿El visitante aceptó la medición? Lo usa el alta para avisarle al servidor. */
   window.turniaMetaConsent = function () { return readConsent() === "granted"; };
 
   /** Registra un evento estándar si el píxel está activo. */
   window.turniaTrack = function (eventName, params, eventId) {
+    if (gadsLoaded && GADS_CONV[eventName] && typeof window.gtag === "function") {
+      window.gtag("event", "conversion", { send_to: GADS_CONV[eventName] });
+    }
     if (!loaded || typeof window.fbq !== "function") return;
     window.fbq("track", eventName, params || {}, eventId ? { eventID: eventId } : undefined);
   };
@@ -60,7 +85,7 @@
     bar.setAttribute("role", "dialog");
     bar.setAttribute("aria-label", "Preferencias de cookies");
     bar.innerHTML =
-      '<p>Usamos cookies de medición de Meta para saber qué anuncios funcionan. Podés aceptarlas o rechazarlas; la web funciona igual. ' +
+      '<p>Usamos cookies de medición de Meta y de Google para saber qué anuncios funcionan. Podés aceptarlas o rechazarlas; la web funciona igual. ' +
       '<a href="' + privacyHref() + '">Más información</a></p>' +
       '<div class="cookie-actions">' +
       '<button type="button" class="btn btn-outline" data-cookie="denied">Rechazar</button>' +
@@ -71,7 +96,7 @@
       if (!btn) return;
       saveConsent(btn.getAttribute("data-cookie"));
       bar.remove();
-      if (btn.getAttribute("data-cookie") === "granted") loadPixel();
+      if (btn.getAttribute("data-cookie") === "granted") { loadPixel(); loadGoogle(); }
     });
     document.body.appendChild(bar);
   }
@@ -80,7 +105,7 @@
     // Sin ID del píxel no se mide nada ni se muestra el aviso.
     if (!PIXEL_ID) return;
     var consent = readConsent();
-    if (consent === "granted") loadPixel();
+    if (consent === "granted") { loadPixel(); loadGoogle(); }
     else if (consent !== "denied") showBanner();
 
     // "Configurar cookies" (por ejemplo, en la política de privacidad).
