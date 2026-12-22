@@ -265,8 +265,6 @@ ul,ol{margin:0;padding:0;list-style:none}
 .diff-badge img{width:16px;height:16px}
 .diff-badge-txt{padding:5px 11px;font-weight:500;color:var(--muted)}
 .diff-badge-txt b{font-weight:700;color:var(--navy);margin-left:3px}
-.diff-badge-misrx{background:#CDCFD0;border-color:#CDCFD0;color:#3B4148;font-weight:500;padding:3px 6px 3px 11px}
-.diff-badge-misrx img{width:auto;height:38px;border-radius:6px;margin:-4px 0}
 .diff-badge-logo .logo-digilogix{width:auto;height:18px;margin:-2px 0 0 3px}
 
 /* =================== AUTOMATIZACIONES =================== */

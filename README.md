@@ -55,7 +55,7 @@ El alta y las gestiones comerciales se procesan server-side en la aplicación Tu
 - Precio final: $39.900/mes, impuestos incluidos.
 - 14 días de prueba gratis sin tarjeta.
 - Mercado Pago SaaS es un circuito separado de los cobros que cada profesional hace a sus pacientes.
-- MisRx figura como integración disponible.
+- La receta electrónica se comunica sin nombrar al proveedor (pedido del proveedor, dic-2026): nada de su marca ni logo en la web ni en publicidad.
 - Firma digital disponible, integrada con DigiLogix.
 - Consentimiento informado electrónico disponible.
 - La app profesional se comunica como instalable en el celular (PWA) con notificaciones; no se promete que las notificaciones queden activas sin el permiso del usuario.
